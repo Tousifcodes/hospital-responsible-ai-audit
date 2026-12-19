@@ -46,7 +46,7 @@ python src/run_audit.py                                    # runs the whole audi
 # or open notebooks/responsible_ai_audit.ipynb and run all cells
 ```
 The raw CSV is not committed (it is about 70 MB); the generator recreates it exactly.
-Tested with Python 3.12, pandas 3.0, scikit-learn 1.9, shap 0.54.
+Tested with Python 3.13 on Windows (results reproduced), pandas 3.0, scikit-learn 1.9, shap 0.54.
 
 ## Limitations
 Synthetic data with a designed-in bias; a logistic-regression baseline; fairness measured against recorded labels; no intersectional analysis; legal points are audit checks and not legal advice.
