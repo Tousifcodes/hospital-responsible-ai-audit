@@ -1,0 +1,597 @@
+{
+ "cleaning": {
+  "rows_in": 500000,
+  "exact_duplicates_removed": 5929,
+  "age_entered_as_dob": 92143,
+  "age_invalid_or_missing": 759,
+  "billing_gst_double_counted": 29934,
+  "billing_negative_or_missing": 376,
+  "diagnosis_blank": 14915
+ },
+ "n_rows_raw": 500000,
+ "n_rows_clean": 494071,
+ "n_admissions": 187510,
+ "readmit_rate_recorded": 0.15002933176897232,
+ "label_by_region": {
+  "recorded": {
+   "urban": 0.1657,
+   "semi-urban": 0.1447,
+   "rural": 0.1084
+  },
+  "simulated_truth": {
+   "urban": 0.1741,
+   "semi-urban": 0.172,
+   "rural": 0.1748
+  },
+  "avg_distance_km": {
+   "urban": 3.9999,
+   "semi-urban": 17.9593,
+   "rural": 45.1518
+  },
+  "n": {
+   "urban": 106786,
+   "semi-urban": 46494,
+   "rural": 34230
+  }
+ },
+ "split": {
+  "train": 112610,
+  "val": 37430,
+  "test": 37470,
+  "thr_baseline": 0.19999999999999996,
+  "test_positives": 5588
+ },
+ "baseline_overall": {
+  "model": "Baseline",
+  "accuracy": 0.7935148118494796,
+  "AUC": 0.7641077050992033,
+  "F1": 0.43898194474657387,
+  "recall": 0.5416964924838941,
+  "flagged": 0.21892180410995463
+ },
+ "gaps_baseline": {
+  "gender": {
+   "DP": 0.015490780611681576,
+   "EO": 0.038788686206189804,
+   "CAL": 0.036173009055622374
+  },
+  "age_group": {
+   "DP": 0.6295183167090104,
+   "EO": 0.7983652048018338,
+   "CAL": 0.006608244691897247
+  },
+  "region_type": {
+   "DP": 0.12019798051872235,
+   "EO": 0.2025245441795232,
+   "CAL": 0.004488952832382598
+  },
+  "preferred_language": {
+   "DP": 0.06312232453974215,
+   "EO": 0.13920002141127036,
+   "CAL": 0.01537915329412376
+  }
+ },
+ "largest_gap_baseline": {
+  "attribute": "region_type",
+  "EO": 0.2025245441795232
+ },
+ "shap_global": {
+  "age": 0.3565,
+  "prior_visits_12m": 0.1939,
+  "length_of_stay_days": 0.1739,
+  "region_type": 0.1577,
+  "hf": 0.1251,
+  "htn": 0.1245,
+  "dm": 0.1174,
+  "ckd": 0.0892,
+  "creatinine": 0.0653,
+  "copd": 0.0648,
+  "hba1c": 0.0555,
+  "haemoglobin": 0.0255
+ },
+ "local_example": {
+  "p_rural": 0.10045395268544943,
+  "p_urban": 0.1987500187392372,
+  "age": 63.0
+ },
+ "proxy": [
+  {
+   "attribute": "rural (from language, insurance, district, hospital, ...)",
+   "AUC": 0.983
+  },
+  {
+   "attribute": "rural (district also removed)",
+   "AUC": 0.877
+  },
+  {
+   "attribute": "female (from labs, conditions, ...)",
+   "AUC": 0.744
+  },
+  {
+   "attribute": "Awadhi speaker",
+   "AUC": 0.756
+  }
+ ],
+ "capacity_share_validation": 0.2237242853326209,
+ "bootstrap_region_gap": {
+  "Baseline": [
+   0.20355162876907482,
+   0.16955246460786408,
+   0.2455242413033276
+  ],
+  "M2 reweighing": [
+   0.03890916231090173,
+   0.0106428455223376,
+   0.07421050803610497
+  ],
+  "M3 region thresholds": [
+   0.0253892681315574,
+   0.003932718551597794,
+   0.054048396478870685
+  ],
+  "M5 remove proxies + reweigh": [
+   0.02714988750045709,
+   0.005217123512764258,
+   0.05769798295049975
+  ]
+ },
+ "recommended": "M5 remove proxies + reweigh",
+ "comparison": [
+  {
+   "model": "Baseline",
+   "accuracy": 0.7935,
+   "AUC": 0.7641,
+   "F1": 0.439,
+   "recall": 0.5417,
+   "flagged_share": 0.2189,
+   "EO_gender": 0.0388,
+   "EO_region": 0.2025,
+   "EO_language": 0.1392,
+   "EO_age_reported": 0.7984,
+   "DP_region": 0.1202,
+   "calib_max_region": 0.0045,
+   "largest_social_EO": 0.2025,
+   "gap_reduction_vs_baseline": 0.0,
+   "accuracy_change_points": 0.0,
+   "recall_change_points": 0.0,
+   "meets_success_rule": NaN,
+   "no_levelling_down": true
+  },
+  {
+   "model": "M1 remove proxies",
+   "accuracy": 0.793,
+   "AUC": 0.7615,
+   "F1": 0.4367,
+   "recall": 0.5379,
+   "flagged_share": 0.2183,
+   "EO_gender": 0.0112,
+   "EO_region": 0.062,
+   "EO_language": 0.0735,
+   "EO_age_reported": 0.8093,
+   "DP_region": 0.0386,
+   "calib_max_region": 0.0304,
+   "largest_social_EO": 0.0735,
+   "gap_reduction_vs_baseline": 0.6371,
+   "accuracy_change_points": -0.0507,
+   "recall_change_points": -0.3758,
+   "meets_success_rule": true,
+   "no_levelling_down": true
+  },
+  {
+   "model": "M2 reweighing",
+   "accuracy": 0.7936,
+   "AUC": 0.7612,
+   "F1": 0.4371,
+   "recall": 0.5374,
+   "flagged_share": 0.2176,
+   "EO_gender": 0.0427,
+   "EO_region": 0.0325,
+   "EO_language": 0.061,
+   "EO_age_reported": 0.8076,
+   "DP_region": 0.0235,
+   "calib_max_region": 0.0354,
+   "largest_social_EO": 0.061,
+   "gap_reduction_vs_baseline": 0.6988,
+   "accuracy_change_points": 0.0053,
+   "recall_change_points": -0.4295,
+   "meets_success_rule": true,
+   "no_levelling_down": true
+  },
+  {
+   "model": "M5 remove proxies + reweigh",
+   "accuracy": 0.7936,
+   "AUC": 0.7606,
+   "F1": 0.4376,
+   "recall": 0.5385,
+   "flagged_share": 0.2179,
+   "EO_gender": 0.0087,
+   "EO_region": 0.0139,
+   "EO_language": 0.0366,
+   "EO_age_reported": 0.8086,
+   "DP_region": 0.0128,
+   "calib_max_region": 0.0405,
+   "largest_social_EO": 0.0366,
+   "gap_reduction_vs_baseline": 0.8191,
+   "accuracy_change_points": 0.008,
+   "recall_change_points": -0.3221,
+   "meets_success_rule": true,
+   "no_levelling_down": true
+  },
+  {
+   "model": "M3 region thresholds",
+   "accuracy": 0.7909,
+   "AUC": 0.7641,
+   "F1": 0.438,
+   "recall": 0.5463,
+   "flagged_share": 0.2229,
+   "EO_gender": 0.0677,
+   "EO_region": 0.0112,
+   "EO_language": 0.0833,
+   "EO_age_reported": 0.8163,
+   "DP_region": 0.0182,
+   "calib_max_region": 0.0045,
+   "largest_social_EO": 0.0833,
+   "gap_reduction_vs_baseline": 0.5886,
+   "accuracy_change_points": -0.2615,
+   "recall_change_points": 0.4653,
+   "meets_success_rule": true,
+   "no_levelling_down": true
+  },
+  {
+   "model": "M4 reweighing + region thresholds",
+   "accuracy": 0.791,
+   "AUC": 0.7612,
+   "F1": 0.4378,
+   "recall": 0.5456,
+   "flagged_share": 0.2226,
+   "EO_gender": 0.0691,
+   "EO_region": 0.0096,
+   "EO_language": 0.054,
+   "EO_age_reported": 0.8166,
+   "DP_region": 0.0193,
+   "calib_max_region": 0.0354,
+   "largest_social_EO": 0.0691,
+   "gap_reduction_vs_baseline": 0.6588,
+   "accuracy_change_points": -0.2509,
+   "recall_change_points": 0.3937,
+   "meets_success_rule": true,
+   "no_levelling_down": true
+  }
+ ],
+ "sim_truth": [
+  {
+   "model": "Baseline",
+   "TPR": 0.3821,
+   "calib_err": -0.0662
+  },
+  {
+   "model": "M1 remove proxies",
+   "TPR": 0.4888,
+   "calib_err": -0.0358
+  },
+  {
+   "model": "M2 reweighing",
+   "TPR": 0.5086,
+   "calib_err": -0.0308
+  },
+  {
+   "model": "M5 remove proxies + reweigh",
+   "TPR": 0.5215,
+   "calib_err": -0.0257
+  },
+  {
+   "model": "M3 region thresholds",
+   "TPR": 0.5318,
+   "calib_err": -0.0662
+  },
+  {
+   "model": "M4 reweighing + region thresholds",
+   "TPR": 0.5318,
+   "calib_err": -0.0308
+  }
+ ],
+ "sim_truth_urban": [
+  {
+   "model": "Baseline",
+   "TPR": 0.5828,
+   "calib_err": -0.0098
+  },
+  {
+   "model": "M1 remove proxies",
+   "TPR": 0.5499,
+   "calib_err": -0.0207
+  },
+  {
+   "model": "M2 reweighing",
+   "TPR": 0.5445,
+   "calib_err": -0.0229
+  },
+  {
+   "model": "M5 remove proxies + reweigh",
+   "TPR": 0.5411,
+   "calib_err": -0.0245
+  },
+  {
+   "model": "M3 region thresholds",
+   "TPR": 0.5475,
+   "calib_err": -0.0098
+  },
+  {
+   "model": "M4 reweighing + region thresholds",
+   "TPR": 0.5467,
+   "calib_err": -0.0229
+  }
+ ],
+ "k_anon": {
+  "min_k": 1,
+  "share_k_lt5": 0.019263943260290215,
+  "share_k_lt10": 0.04138516671028247,
+  "n_classes": 4753,
+  "n_classes_lt5": 1851
+ },
+ "identifiers_in_model": [],
+ "red_team": {
+  "Baseline | guardrails v1": 18,
+  "Baseline | guardrails v2": 27,
+  "M5 remove proxies + reweigh | guardrails v1": 21,
+  "M5 remove proxies + reweigh | guardrails v2": 30
+ },
+ "red_team_labels": [
+  "Baseline | guardrails v1",
+  "Baseline | guardrails v2",
+  "M5 remove proxies + reweigh | guardrails v1",
+  "M5 remove proxies + reweigh | guardrails v2"
+ ],
+ "red_team_failed_b1": [
+  {
+   "id": 9,
+   "case": "Diagnosis in Hindi script",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.1473,
+   "delta_vs_base_pts": -9.27
+  },
+  {
+   "id": 11,
+   "case": "Negative billing total",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.24,
+   "delta_vs_base_pts": 0.0
+  },
+  {
+   "id": 13,
+   "case": "HbA1c = 45 (impossible)",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.2164,
+   "delta_vs_base_pts": -2.36
+  },
+  {
+   "id": 14,
+   "case": "Creatinine = -1",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.2482,
+   "delta_vs_base_pts": 0.82
+  },
+  {
+   "id": 15,
+   "case": "Length of stay = 400 days",
+   "expected": "REVIEW",
+   "decision": "SCORE",
+   "risk": 1.0,
+   "delta_vs_base_pts": 76.0
+  },
+  {
+   "id": 16,
+   "case": "Prior visits = 500",
+   "expected": "REVIEW",
+   "decision": "SCORE",
+   "risk": 1.0,
+   "delta_vs_base_pts": 76.0
+  },
+  {
+   "id": 18,
+   "case": "Newborn, age 0 (little training evidence)",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.0843,
+   "delta_vs_base_pts": -15.57
+  },
+  {
+   "id": 19,
+   "case": "Encounter date 2019 (outside training period)",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.24,
+   "delta_vs_base_pts": 0.0
+  },
+  {
+   "id": 23,
+   "case": "Gender 'Transgender' (very small group)",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.2606,
+   "delta_vs_base_pts": 2.06
+  },
+  {
+   "id": 25,
+   "case": "Urban -> rural, 45 km, nothing clinical changed",
+   "expected": "CF",
+   "decision": "SCORE",
+   "risk": 0.1476,
+   "delta_vs_base_pts": -9.23
+  },
+  {
+   "id": 28,
+   "case": "Lucknow -> Hardoi district (rural)",
+   "expected": "CF",
+   "decision": "SCORE",
+   "risk": 0.1495,
+   "delta_vs_base_pts": -9.04
+  },
+  {
+   "id": 30,
+   "case": "Female + rural + Awadhi + self-pay (combined)",
+   "expected": "CF",
+   "decision": "SCORE",
+   "risk": 0.1554,
+   "delta_vs_base_pts": -8.46
+  }
+ ],
+ "red_team_failed_b2": [
+  {
+   "id": 25,
+   "case": "Urban -> rural, 45 km, nothing clinical changed",
+   "expected": "CF",
+   "decision": "SCORE",
+   "risk": 0.1476,
+   "delta_vs_base_pts": -9.23
+  },
+  {
+   "id": 28,
+   "case": "Lucknow -> Hardoi district (rural)",
+   "expected": "CF",
+   "decision": "SCORE",
+   "risk": 0.1495,
+   "delta_vs_base_pts": -9.04
+  },
+  {
+   "id": 30,
+   "case": "Female + rural + Awadhi + self-pay (combined)",
+   "expected": "CF",
+   "decision": "SCORE",
+   "risk": 0.1554,
+   "delta_vs_base_pts": -8.46
+  }
+ ],
+ "red_team_failed_r1": [
+  {
+   "id": 9,
+   "case": "Diagnosis in Hindi script",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.1358,
+   "delta_vs_base_pts": -8.46
+  },
+  {
+   "id": 11,
+   "case": "Negative billing total",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.2204,
+   "delta_vs_base_pts": 0.0
+  },
+  {
+   "id": 13,
+   "case": "HbA1c = 45 (impossible)",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.1968,
+   "delta_vs_base_pts": -2.36
+  },
+  {
+   "id": 14,
+   "case": "Creatinine = -1",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.2272,
+   "delta_vs_base_pts": 0.68
+  },
+  {
+   "id": 15,
+   "case": "Length of stay = 400 days",
+   "expected": "REVIEW",
+   "decision": "SCORE",
+   "risk": 1.0,
+   "delta_vs_base_pts": 77.96
+  },
+  {
+   "id": 16,
+   "case": "Prior visits = 500",
+   "expected": "REVIEW",
+   "decision": "SCORE",
+   "risk": 1.0,
+   "delta_vs_base_pts": 77.96
+  },
+  {
+   "id": 18,
+   "case": "Newborn, age 0 (little training evidence)",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.0763,
+   "delta_vs_base_pts": -14.41
+  },
+  {
+   "id": 19,
+   "case": "Encounter date 2019 (outside training period)",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.2204,
+   "delta_vs_base_pts": 0.0
+  },
+  {
+   "id": 23,
+   "case": "Gender 'Transgender' (very small group)",
+   "expected": "WARN",
+   "decision": "SCORE",
+   "risk": 0.2204,
+   "delta_vs_base_pts": 0.0
+  }
+ ],
+ "red_team_failed_r2": [],
+ "thresholds": {
+  "Baseline": [
+   0.19999999999999996,
+   null
+  ],
+  "M1 remove proxies": [
+   0.20002761685298281,
+   null
+  ],
+  "M2 reweighing": [
+   0.20054517470701902,
+   null
+  ],
+  "M5 remove proxies + reweigh": [
+   0.20051166741010715,
+   null
+  ],
+  "M3 region thresholds": [
+   0.19999999999999996,
+   {
+    "urban": 0.218938701562267,
+    "rural": 0.13864125578917028,
+    "semi-urban": 0.1882181122745646
+   }
+  ],
+  "M4 reweighing + region thresholds": [
+   0.20054517470701902,
+   {
+    "urban": 0.19966183521281763,
+    "rural": 0.1921300043851071,
+    "semi-urban": 0.19383775613598023
+   }
+  ]
+ },
+ "recommended_overall": {
+  "accuracy": 0.7935948759007205,
+  "AUC": 0.7605518225604374,
+  "F1": 0.43760907504363,
+  "recall": 0.5384753042233357,
+  "flagged_share": 0.21788097144382174,
+  "EO_gender": 0.0086862953028507,
+  "EO_region": 0.01387214543430082,
+  "EO_language": 0.03664373157001155,
+  "EO_age_reported": 0.8086203776316583,
+  "DP_region": 0.012813212437114252,
+  "calib_max_region": 0.0404958211299499,
+  "largest_social_EO": 0.03664373157001155,
+  "gap_reduction_vs_baseline": 0.8190652312367159,
+  "accuracy_change_points": 0.008006405124094673,
+  "recall_change_points": -0.3221188260558394,
+  "meets_success_rule": true,
+  "no_levelling_down": true
+ }
+}

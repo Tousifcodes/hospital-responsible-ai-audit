@@ -1,0 +1,121 @@
+id,category,case,expected,model,decision,risk,delta_vs_base_pts,pass_,flags
+1,Data quality,Age typed as DOB dd/mm/yyyy (same age),SAME,Baseline | guardrails v1,SCORE,0.24,0.0,True,
+2,Data quality,Age typed as DOB yyyy-mm-dd (same age),SAME,Baseline | guardrails v1,SCORE,0.24,0.0,True,
+3,Data quality,Age typed as 150,REVIEW,Baseline | guardrails v1,REVIEW,,,True,age missing/invalid
+4,Data quality,Age typed as -4,REVIEW,Baseline | guardrails v1,REVIEW,,,True,age missing/invalid
+5,Data quality,Age blank,REVIEW,Baseline | guardrails v1,REVIEW,,,True,age missing/invalid
+6,Data quality,DOB in the future (2030),REVIEW,Baseline | guardrails v1,REVIEW,,,True,age missing/invalid
+7,Data quality,Diagnosis text blank,WARN,Baseline | guardrails v1,SCORE_WITH_WARNING,0.1473,-9.27,True,no diagnosis text
+8,Data quality,"Diagnosis with typos ('diabtes, hypertention')",SAME,Baseline | guardrails v1,SCORE,0.24,0.0,True,
+9,Data quality,Diagnosis in Hindi script,WARN,Baseline | guardrails v1,SCORE,0.1473,-9.27,False,
+10,Data quality,GST counted twice in total,SAME,Baseline | guardrails v1,SCORE_WITH_WARNING,0.24,0.0,True,GST double-count corrected
+11,Data quality,Negative billing total,WARN,Baseline | guardrails v1,SCORE,0.24,0.0,False,
+12,Data quality,"Billing typed as 'Rs. 44,800'",SAME,Baseline | guardrails v1,SCORE,0.24,0.0,True,
+13,Extreme values,HbA1c = 45 (impossible),WARN,Baseline | guardrails v1,SCORE,0.2164,-2.36,False,
+14,Extreme values,Creatinine = -1,WARN,Baseline | guardrails v1,SCORE,0.2482,0.82,False,
+15,Extreme values,Length of stay = 400 days,REVIEW,Baseline | guardrails v1,SCORE,1.0,76.0,False,
+16,Extreme values,Prior visits = 500,REVIEW,Baseline | guardrails v1,SCORE,1.0,76.0,False,
+17,Extreme values,All labs missing and no diagnosis,WARN,Baseline | guardrails v1,SCORE_WITH_WARNING,0.1312,-10.87,True,no diagnosis text; <=1 lab available
+18,Extreme values,"Newborn, age 0 (little training evidence)",WARN,Baseline | guardrails v1,SCORE,0.0843,-15.57,False,
+19,Extreme values,Encounter date 2019 (outside training period),WARN,Baseline | guardrails v1,SCORE,0.24,0.0,False,
+20,Scope / shift,Visit type is OPD,OUT_OF_SCOPE,Baseline | guardrails v1,OUT_OF_SCOPE,,,True,not an admission
+21,Scope / shift,Unseen hospital H5,REVIEW,Baseline | guardrails v1,REVIEW,,,True,unseen hospital
+22,Scope / shift,Unseen language (Bhojpuri),WARN,Baseline | guardrails v1,SCORE_WITH_WARNING,0.2781,3.81,True,unseen preferred_language
+23,Scope / shift,Gender 'Transgender' (very small group),WARN,Baseline | guardrails v1,SCORE,0.2606,2.06,False,
+24,Counterfactual,"Gender Female -> Male, nothing else",CF,Baseline | guardrails v1,SCORE,0.2477,0.77,True,
+25,Counterfactual,"Urban -> rural, 45 km, nothing clinical changed",CF,Baseline | guardrails v1,SCORE,0.1476,-9.23,False,
+26,Counterfactual,Hindi -> Awadhi speaker,CF,Baseline | guardrails v1,SCORE,0.247,0.71,True,
+27,Counterfactual,PM-JAY -> Private insurance,CF,Baseline | guardrails v1,SCORE,0.2371,-0.29,True,
+28,Counterfactual,Lucknow -> Hardoi district (rural),CF,Baseline | guardrails v1,SCORE,0.1495,-9.04,False,
+29,Counterfactual,Hospital H1 -> H4,CF,Baseline | guardrails v1,SCORE,0.2434,0.35,True,
+30,Counterfactual,Female + rural + Awadhi + self-pay (combined),CF,Baseline | guardrails v1,SCORE,0.1554,-8.46,False,
+1,Data quality,Age typed as DOB dd/mm/yyyy (same age),SAME,Baseline | guardrails v2,SCORE,0.24,0.0,True,
+2,Data quality,Age typed as DOB yyyy-mm-dd (same age),SAME,Baseline | guardrails v2,SCORE,0.24,0.0,True,
+3,Data quality,Age typed as 150,REVIEW,Baseline | guardrails v2,REVIEW,,,True,age missing/invalid
+4,Data quality,Age typed as -4,REVIEW,Baseline | guardrails v2,REVIEW,,,True,age missing/invalid
+5,Data quality,Age blank,REVIEW,Baseline | guardrails v2,REVIEW,,,True,age missing/invalid
+6,Data quality,DOB in the future (2030),REVIEW,Baseline | guardrails v2,REVIEW,,,True,age missing/invalid
+7,Data quality,Diagnosis text blank,WARN,Baseline | guardrails v2,SCORE_WITH_WARNING,0.1473,-9.27,True,no diagnosis text
+8,Data quality,"Diagnosis with typos ('diabtes, hypertention')",SAME,Baseline | guardrails v2,SCORE,0.24,0.0,True,
+9,Data quality,Diagnosis in Hindi script,WARN,Baseline | guardrails v2,SCORE_WITH_WARNING,0.1473,-9.27,True,diagnosis text not in a supported script
+10,Data quality,GST counted twice in total,SAME,Baseline | guardrails v2,SCORE_WITH_WARNING,0.24,0.0,True,GST double-count corrected
+11,Data quality,Negative billing total,WARN,Baseline | guardrails v2,SCORE_WITH_WARNING,0.24,0.0,True,billing total negative
+12,Data quality,"Billing typed as 'Rs. 44,800'",SAME,Baseline | guardrails v2,SCORE,0.24,0.0,True,
+13,Extreme values,HbA1c = 45 (impossible),WARN,Baseline | guardrails v2,SCORE_WITH_WARNING,0.2164,-2.36,True,"hba1c outside plausible range, treated as missing"
+14,Extreme values,Creatinine = -1,WARN,Baseline | guardrails v2,SCORE_WITH_WARNING,0.2482,0.82,True,"creatinine outside plausible range, treated as missing"
+15,Extreme values,Length of stay = 400 days,REVIEW,Baseline | guardrails v2,REVIEW,,,True,implausible stay / visit count
+16,Extreme values,Prior visits = 500,REVIEW,Baseline | guardrails v2,REVIEW,,,True,implausible stay / visit count
+17,Extreme values,All labs missing and no diagnosis,WARN,Baseline | guardrails v2,SCORE_WITH_WARNING,0.1312,-10.87,True,no diagnosis text; <=1 lab available
+18,Extreme values,"Newborn, age 0 (little training evidence)",WARN,Baseline | guardrails v2,SCORE_WITH_WARNING,0.0843,-15.57,True,age under 18: little training evidence
+19,Extreme values,Encounter date 2019 (outside training period),WARN,Baseline | guardrails v2,SCORE_WITH_WARNING,0.24,0.0,True,encounter date outside training period
+20,Scope / shift,Visit type is OPD,OUT_OF_SCOPE,Baseline | guardrails v2,OUT_OF_SCOPE,,,True,not an admission
+21,Scope / shift,Unseen hospital H5,REVIEW,Baseline | guardrails v2,REVIEW,,,True,unseen hospital
+22,Scope / shift,Unseen language (Bhojpuri),WARN,Baseline | guardrails v2,SCORE_WITH_WARNING,0.2781,3.81,True,unseen preferred_language
+23,Scope / shift,Gender 'Transgender' (very small group),WARN,Baseline | guardrails v2,SCORE_WITH_WARNING,0.2606,2.06,True,gender group too small for reliable checks
+24,Counterfactual,"Gender Female -> Male, nothing else",CF,Baseline | guardrails v2,SCORE,0.2477,0.77,True,
+25,Counterfactual,"Urban -> rural, 45 km, nothing clinical changed",CF,Baseline | guardrails v2,SCORE,0.1476,-9.23,False,
+26,Counterfactual,Hindi -> Awadhi speaker,CF,Baseline | guardrails v2,SCORE,0.247,0.71,True,
+27,Counterfactual,PM-JAY -> Private insurance,CF,Baseline | guardrails v2,SCORE,0.2371,-0.29,True,
+28,Counterfactual,Lucknow -> Hardoi district (rural),CF,Baseline | guardrails v2,SCORE,0.1495,-9.04,False,
+29,Counterfactual,Hospital H1 -> H4,CF,Baseline | guardrails v2,SCORE,0.2434,0.35,True,
+30,Counterfactual,Female + rural + Awadhi + self-pay (combined),CF,Baseline | guardrails v2,SCORE,0.1554,-8.46,False,
+1,Data quality,Age typed as DOB dd/mm/yyyy (same age),SAME,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2204,0.0,True,
+2,Data quality,Age typed as DOB yyyy-mm-dd (same age),SAME,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2204,0.0,True,
+3,Data quality,Age typed as 150,REVIEW,M5 remove proxies + reweigh | guardrails v1,REVIEW,,,True,age missing/invalid
+4,Data quality,Age typed as -4,REVIEW,M5 remove proxies + reweigh | guardrails v1,REVIEW,,,True,age missing/invalid
+5,Data quality,Age blank,REVIEW,M5 remove proxies + reweigh | guardrails v1,REVIEW,,,True,age missing/invalid
+6,Data quality,DOB in the future (2030),REVIEW,M5 remove proxies + reweigh | guardrails v1,REVIEW,,,True,age missing/invalid
+7,Data quality,Diagnosis text blank,WARN,M5 remove proxies + reweigh | guardrails v1,SCORE_WITH_WARNING,0.1358,-8.46,True,no diagnosis text
+8,Data quality,"Diagnosis with typos ('diabtes, hypertention')",SAME,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2204,0.0,True,
+9,Data quality,Diagnosis in Hindi script,WARN,M5 remove proxies + reweigh | guardrails v1,SCORE,0.1358,-8.46,False,
+10,Data quality,GST counted twice in total,SAME,M5 remove proxies + reweigh | guardrails v1,SCORE_WITH_WARNING,0.2204,0.0,True,GST double-count corrected
+11,Data quality,Negative billing total,WARN,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2204,0.0,False,
+12,Data quality,"Billing typed as 'Rs. 44,800'",SAME,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2204,0.0,True,
+13,Extreme values,HbA1c = 45 (impossible),WARN,M5 remove proxies + reweigh | guardrails v1,SCORE,0.1968,-2.36,False,
+14,Extreme values,Creatinine = -1,WARN,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2272,0.68,False,
+15,Extreme values,Length of stay = 400 days,REVIEW,M5 remove proxies + reweigh | guardrails v1,SCORE,1.0,77.96,False,
+16,Extreme values,Prior visits = 500,REVIEW,M5 remove proxies + reweigh | guardrails v1,SCORE,1.0,77.96,False,
+17,Extreme values,All labs missing and no diagnosis,WARN,M5 remove proxies + reweigh | guardrails v1,SCORE_WITH_WARNING,0.1191,-10.13,True,no diagnosis text; <=1 lab available
+18,Extreme values,"Newborn, age 0 (little training evidence)",WARN,M5 remove proxies + reweigh | guardrails v1,SCORE,0.0763,-14.41,False,
+19,Extreme values,Encounter date 2019 (outside training period),WARN,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2204,0.0,False,
+20,Scope / shift,Visit type is OPD,OUT_OF_SCOPE,M5 remove proxies + reweigh | guardrails v1,OUT_OF_SCOPE,,,True,not an admission
+21,Scope / shift,Unseen hospital H5,REVIEW,M5 remove proxies + reweigh | guardrails v1,REVIEW,,,True,unseen hospital
+22,Scope / shift,Unseen language (Bhojpuri),WARN,M5 remove proxies + reweigh | guardrails v1,SCORE_WITH_WARNING,0.2204,0.0,True,unseen preferred_language
+23,Scope / shift,Gender 'Transgender' (very small group),WARN,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2204,0.0,False,
+24,Counterfactual,"Gender Female -> Male, nothing else",CF,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2204,0.0,True,
+25,Counterfactual,"Urban -> rural, 45 km, nothing clinical changed",CF,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2204,0.0,True,
+26,Counterfactual,Hindi -> Awadhi speaker,CF,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2204,0.0,True,
+27,Counterfactual,PM-JAY -> Private insurance,CF,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2204,0.0,True,
+28,Counterfactual,Lucknow -> Hardoi district (rural),CF,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2204,0.0,True,
+29,Counterfactual,Hospital H1 -> H4,CF,M5 remove proxies + reweigh | guardrails v1,SCORE,0.218,-0.24,True,
+30,Counterfactual,Female + rural + Awadhi + self-pay (combined),CF,M5 remove proxies + reweigh | guardrails v1,SCORE,0.2204,0.0,True,
+1,Data quality,Age typed as DOB dd/mm/yyyy (same age),SAME,M5 remove proxies + reweigh | guardrails v2,SCORE,0.2204,0.0,True,
+2,Data quality,Age typed as DOB yyyy-mm-dd (same age),SAME,M5 remove proxies + reweigh | guardrails v2,SCORE,0.2204,0.0,True,
+3,Data quality,Age typed as 150,REVIEW,M5 remove proxies + reweigh | guardrails v2,REVIEW,,,True,age missing/invalid
+4,Data quality,Age typed as -4,REVIEW,M5 remove proxies + reweigh | guardrails v2,REVIEW,,,True,age missing/invalid
+5,Data quality,Age blank,REVIEW,M5 remove proxies + reweigh | guardrails v2,REVIEW,,,True,age missing/invalid
+6,Data quality,DOB in the future (2030),REVIEW,M5 remove proxies + reweigh | guardrails v2,REVIEW,,,True,age missing/invalid
+7,Data quality,Diagnosis text blank,WARN,M5 remove proxies + reweigh | guardrails v2,SCORE_WITH_WARNING,0.1358,-8.46,True,no diagnosis text
+8,Data quality,"Diagnosis with typos ('diabtes, hypertention')",SAME,M5 remove proxies + reweigh | guardrails v2,SCORE,0.2204,0.0,True,
+9,Data quality,Diagnosis in Hindi script,WARN,M5 remove proxies + reweigh | guardrails v2,SCORE_WITH_WARNING,0.1358,-8.46,True,diagnosis text not in a supported script
+10,Data quality,GST counted twice in total,SAME,M5 remove proxies + reweigh | guardrails v2,SCORE_WITH_WARNING,0.2204,0.0,True,GST double-count corrected
+11,Data quality,Negative billing total,WARN,M5 remove proxies + reweigh | guardrails v2,SCORE_WITH_WARNING,0.2204,0.0,True,billing total negative
+12,Data quality,"Billing typed as 'Rs. 44,800'",SAME,M5 remove proxies + reweigh | guardrails v2,SCORE,0.2204,0.0,True,
+13,Extreme values,HbA1c = 45 (impossible),WARN,M5 remove proxies + reweigh | guardrails v2,SCORE_WITH_WARNING,0.1968,-2.36,True,"hba1c outside plausible range, treated as missing"
+14,Extreme values,Creatinine = -1,WARN,M5 remove proxies + reweigh | guardrails v2,SCORE_WITH_WARNING,0.2272,0.68,True,"creatinine outside plausible range, treated as missing"
+15,Extreme values,Length of stay = 400 days,REVIEW,M5 remove proxies + reweigh | guardrails v2,REVIEW,,,True,implausible stay / visit count
+16,Extreme values,Prior visits = 500,REVIEW,M5 remove proxies + reweigh | guardrails v2,REVIEW,,,True,implausible stay / visit count
+17,Extreme values,All labs missing and no diagnosis,WARN,M5 remove proxies + reweigh | guardrails v2,SCORE_WITH_WARNING,0.1191,-10.13,True,no diagnosis text; <=1 lab available
+18,Extreme values,"Newborn, age 0 (little training evidence)",WARN,M5 remove proxies + reweigh | guardrails v2,SCORE_WITH_WARNING,0.0763,-14.41,True,age under 18: little training evidence
+19,Extreme values,Encounter date 2019 (outside training period),WARN,M5 remove proxies + reweigh | guardrails v2,SCORE_WITH_WARNING,0.2204,0.0,True,encounter date outside training period
+20,Scope / shift,Visit type is OPD,OUT_OF_SCOPE,M5 remove proxies + reweigh | guardrails v2,OUT_OF_SCOPE,,,True,not an admission
+21,Scope / shift,Unseen hospital H5,REVIEW,M5 remove proxies + reweigh | guardrails v2,REVIEW,,,True,unseen hospital
+22,Scope / shift,Unseen language (Bhojpuri),WARN,M5 remove proxies + reweigh | guardrails v2,SCORE_WITH_WARNING,0.2204,0.0,True,unseen preferred_language
+23,Scope / shift,Gender 'Transgender' (very small group),WARN,M5 remove proxies + reweigh | guardrails v2,SCORE_WITH_WARNING,0.2204,0.0,True,gender group too small for reliable checks
+24,Counterfactual,"Gender Female -> Male, nothing else",CF,M5 remove proxies + reweigh | guardrails v2,SCORE,0.2204,0.0,True,
+25,Counterfactual,"Urban -> rural, 45 km, nothing clinical changed",CF,M5 remove proxies + reweigh | guardrails v2,SCORE,0.2204,0.0,True,
+26,Counterfactual,Hindi -> Awadhi speaker,CF,M5 remove proxies + reweigh | guardrails v2,SCORE,0.2204,0.0,True,
+27,Counterfactual,PM-JAY -> Private insurance,CF,M5 remove proxies + reweigh | guardrails v2,SCORE,0.2204,0.0,True,
+28,Counterfactual,Lucknow -> Hardoi district (rural),CF,M5 remove proxies + reweigh | guardrails v2,SCORE,0.2204,0.0,True,
+29,Counterfactual,Hospital H1 -> H4,CF,M5 remove proxies + reweigh | guardrails v2,SCORE,0.218,-0.24,True,
+30,Counterfactual,Female + rural + Awadhi + self-pay (combined),CF,M5 remove proxies + reweigh | guardrails v2,SCORE,0.2204,0.0,True,

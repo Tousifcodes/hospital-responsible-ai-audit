@@ -1,0 +1,5 @@
+attribute,AUC
+"rural (from language, insurance, district, hospital, ...)",0.9826309854808928
+rural (district also removed),0.8765334626286021
+"female (from labs, conditions, ...)",0.7442348140687733
+Awadhi speaker,0.7564511798505777
